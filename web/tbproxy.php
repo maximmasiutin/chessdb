@@ -2,6 +2,7 @@
 ignore_user_abort(true);
 header("Cache-Control: no-cache");
 header("Pragma: no-cache");
+header("Content-Type: application/json");
 
 try{
 	if( !isset( $_REQUEST['action'] ) || $_SERVER['REMOTE_ADDR'] != '127.0.0.1' ) {
