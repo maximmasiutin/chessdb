@@ -18,7 +18,7 @@ try{
 				else {
 					$dtmtb = true;
 				}
-				echo serialize( ccegtbprobe( $row, $dtmtb ) );
+				echo json_encode( ccegtbprobe( $row, $dtmtb ) );
 			}
 		}
 		else if( $action == 'cegtbprobe' ) {
@@ -50,7 +50,7 @@ try{
 				$egtb_size_dtm += $file->getSize();
 			}
 		}
-		echo serialize( array( $egtb_count_dtc, $egtb_size_dtc, $egtb_count_dtm, $egtb_size_dtm ) );
+		echo json_encode( array( $egtb_count_dtc, $egtb_size_dtc, $egtb_count_dtm, $egtb_size_dtm ) );
 	}
 	else if( $action == 'cegtbstats' ) {
 		$egtb_count_wdl = 0;
@@ -73,7 +73,7 @@ try{
 				}
 			}
 		}
-		echo serialize( array( $egtb_count_wdl, $egtb_size_wdl, $egtb_count_dtz, $egtb_size_dtz ) );
+		echo json_encode( array( $egtb_count_wdl, $egtb_size_wdl, $egtb_count_dtz, $egtb_size_dtz ) );
 	}
 }
 catch (Exception $e) {

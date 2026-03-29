@@ -243,7 +243,7 @@ try{
 	} else {
 		$egtbstats = file_get_contents( 'http://tbserver.internal/tbproxy.php?action=ccegtbstats' );
 		if( $egtbstats !== FALSE ) {
-			list( $egtb_count_dtc, $egtb_size_dtc, $egtb_count_dtm, $egtb_size_dtm ) = unserialize( $egtbstats );
+			list( $egtb_count_dtc, $egtb_size_dtc, $egtb_count_dtm, $egtb_size_dtm ) = json_decode( $egtbstats, true );
 			$memcache_obj->set( 'EGTBStats', array( $egtb_count_dtc, $egtb_size_dtc, $egtb_count_dtm, $egtb_size_dtm ), 0, 86400 );
 		}
 	}
